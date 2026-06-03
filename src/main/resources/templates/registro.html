@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Picas y Fijas – Registro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--rojo:#e63946;--oscuro:#0a0a0f;--panel:#12121a;--borde:#2a2a3a;--texto:#e8e8f0;--acento:#f4d03f;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--oscuro);color:var(--texto);font-family:'Space Mono',monospace;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem 1rem;}
+    body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(230,57,70,.18) 0%,transparent 70%);pointer-events:none;}
+    .card{position:relative;background:var(--panel);border:1px solid var(--borde);border-radius:4px;padding:2.5rem 2rem;width:100%;max-width:420px;box-shadow:0 0 60px rgba(230,57,70,.15);}
+    .logo{text-align:center;margin-bottom:2rem;}
+    .logo h1{font-family:'Orbitron',monospace;font-size:1.4rem;font-weight:900;letter-spacing:.1em;color:var(--rojo);}
+    .logo p{font-size:.7rem;letter-spacing:.3em;color:#666;margin-top:.3rem;text-transform:uppercase;}
+    .campo{margin-bottom:1.2rem;}
+    .campo label{display:block;font-size:.65rem;letter-spacing:.2em;color:#888;text-transform:uppercase;margin-bottom:.5rem;}
+    .campo input{width:100%;background:#0d0d15;border:1px solid var(--borde);border-radius:2px;padding:.75rem 1rem;color:var(--texto);font-family:'Space Mono',monospace;font-size:.9rem;outline:none;transition:border-color .2s;}
+    .campo input:focus{border-color:var(--rojo);box-shadow:0 0 0 2px rgba(230,57,70,.2);}
+    .campo .error{color:var(--rojo);font-size:.65rem;margin-top:.3rem;}
+    .avatares-label{font-size:.65rem;letter-spacing:.2em;color:#888;text-transform:uppercase;margin-bottom:.7rem;display:block;}
+    .avatares-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem;margin-bottom:1.2rem;}
+    .avatar-opcion{position:relative;}
+    .avatar-opcion input[type=radio]{position:absolute;opacity:0;width:0;height:0;}
+    .avatar-opcion label{display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:.5rem .2rem;border:2px solid var(--borde);border-radius:4px;cursor:pointer;font-size:.6rem;color:#666;transition:border-color .2s,background .2s;}
+    .avatar-opcion label .emoji{font-size:1.5rem;}
+    .avatar-opcion input:checked + label{border-color:var(--rojo);background:rgba(230,57,70,.1);color:var(--rojo);}
+    .avatar-opcion label:hover{border-color:#444;}
+    .btn{width:100%;padding:.85rem;background:var(--rejo);background:var(--rojo);border:none;border-radius:2px;color:#fff;font-family:'Orbitron',monospace;font-size:.8rem;font-weight:700;letter-spacing:.15em;cursor:pointer;text-transform:uppercase;transition:background .2s,box-shadow .2s;margin-top:.5rem;}
+    .btn:hover{background:#c1121f;box-shadow:0 0 20px rgba(230,57,70,.4);}
+    .alerta{background:rgba(230,57,70,.15);border:1px solid var(--rojo);border-radius:2px;padding:.7rem 1rem;font-size:.75rem;color:var(--rojo);margin-bottom:1rem;}
+    .enlace{text-align:center;margin-top:1.5rem;font-size:.72rem;color:#666;}
+    .enlace a{color:var(--acento);text-decoration:none;}
+    .picas-deco{position:absolute;top:-1px;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--rojo),transparent);}
+    .avatar-names{display:none;}
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="picas-deco"></div>
+  <div class="logo">
+    <h1>🎯 CREAR CUENTA</h1>
+    <p>Únete al juego</p>
+  </div>
+
+  <div class="alerta" th:if="${error}" th:text="${error}"></div>
+
+  <form th:action="@{/registro}" method="post" th:object="${usuarioDto}">
+    <div class="campo">
+      <label>Nombre de usuario</label>
+      <input type="text" th:field="*{username}" placeholder="ej: mastermind99" required/>
+      <div class="error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div>
+    </div>
+    <div class="campo">
+      <label>Contraseña</label>
+      <input type="password" th:field="*{contraseña}" placeholder="••••••••" required/>
+      <div class="error" th:if="${#fields.hasErrors('contraseña')}" th:errors="*{contraseña}"></div>
+    </div>
+
+    <span class="avatares-label">Elige tu avatar</span>
+    <div class="avatares-grid">
+      <div class="avatar-opcion">
+        <input type="radio" id="av1" name="avatar" th:field="*{avatar}" value="avatar1.png"/>
+        <label for="av1"><span class="emoji">🦊</span><span>Zorro</span></label>
+      </div>
+      <div class="avatar-opcion">
+        <input type="radio" id="av2" name="avatar" th:field="*{avatar}" value="avatar2.png"/>
+        <label for="av2"><span class="emoji">🐺</span><span>Lobo</span></label>
+      </div>
+      <div class="avatar-opcion">
+        <input type="radio" id="av3" name="avatar" th:field="*{avatar}" value="avatar3.png"/>
+        <label for="av3"><span class="emoji">🦁</span><span>León</span></label>
+      </div>
+      <div class="avatar-opcion">
+        <input type="radio" id="av4" name="avatar" th:field="*{avatar}" value="avatar4.png"/>
+        <label for="av4"><span class="emoji">🐉</span><span>Dragón</span></label>
+      </div>
+      <div class="avatar-opcion">
+        <input type="radio" id="av5" name="avatar" th:field="*{avatar}" value="avatar5.png"/>
+        <label for="av5"><span class="emoji">🦅</span><span>Águila</span></label>
+      </div>
+      <div class="avatar-opcion">
+        <input type="radio" id="av6" name="avatar" th:field="*{avatar}" value="avatar6.png"/>
+        <label for="av6"><span class="emoji">🐼</span><span>Panda</span></label>
+      </div>
+    </div>
+    <div class="error" th:if="${#fields.hasErrors('avatar')}" th:errors="*{avatar}"></div>
+
+    <button type="submit" class="btn">Registrarse</button>
+  </form>
+  <div class="enlace">¿Ya tienes cuenta? <a th:href="@{/login}">Inicia sesión</a></div>
+</div>
+</body>
+</html>

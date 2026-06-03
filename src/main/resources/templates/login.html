@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Picas y Fijas – Iniciar Sesión</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--rojo:#e63946;--oscuro:#0a0a0f;--panel:#12121a;--borde:#2a2a3a;--texto:#e8e8f0;--acento:#f4d03f;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--oscuro);color:var(--texto);font-family:'Space Mono',monospace;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+    body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(230,57,70,.18) 0%,transparent 70%);pointer-events:none;}
+    .numeros-bg{position:fixed;inset:0;opacity:.04;font-family:'Orbitron',monospace;font-size:3rem;line-height:1.2;overflow:hidden;pointer-events:none;word-break:break-all;color:#fff;}
+    .card{position:relative;background:var(--panel);border:1px solid var(--borde);border-radius:4px;padding:2.5rem 2rem;width:100%;max-width:380px;box-shadow:0 0 60px rgba(230,57,70,.15);}
+    .logo{text-align:center;margin-bottom:2rem;}
+    .logo h1{font-family:'Orbitron',monospace;font-size:1.6rem;font-weight:900;letter-spacing:.1em;color:var(--rojo);text-shadow:0 0 20px rgba(230,57,70,.5);}
+    .logo p{font-size:.7rem;letter-spacing:.3em;color:#666;margin-top:.3rem;text-transform:uppercase;}
+    .campo{margin-bottom:1.2rem;}
+    .campo label{display:block;font-size:.65rem;letter-spacing:.2em;color:#888;text-transform:uppercase;margin-bottom:.5rem;}
+    .campo input{width:100%;background:#0d0d15;border:1px solid var(--borde);border-radius:2px;padding:.75rem 1rem;color:var(--texto);font-family:'Space Mono',monospace;font-size:.9rem;outline:none;transition:border-color .2s,box-shadow .2s;}
+    .campo input:focus{border-color:var(--rojo);box-shadow:0 0 0 2px rgba(230,57,70,.2);}
+    .btn{width:100%;padding:.85rem;background:var(--rojo);border:none;border-radius:2px;color:#fff;font-family:'Orbitron',monospace;font-size:.8rem;font-weight:700;letter-spacing:.15em;cursor:pointer;text-transform:uppercase;transition:background .2s,box-shadow .2s;margin-top:.5rem;}
+    .btn:hover{background:#c1121f;box-shadow:0 0 20px rgba(230,57,70,.4);}
+    .alerta{background:rgba(230,57,70,.15);border:1px solid var(--rojo);border-radius:2px;padding:.7rem 1rem;font-size:.75rem;color:var(--rojo);margin-bottom:1rem;}
+    .exito{background:rgba(40,167,69,.15);border:1px solid #28a745;border-radius:2px;padding:.7rem 1rem;font-size:.75rem;color:#4caf50;margin-bottom:1rem;}
+    .enlace{text-align:center;margin-top:1.5rem;font-size:.72rem;color:#666;}
+    .enlace a{color:var(--acento);text-decoration:none;}
+    .enlace a:hover{text-decoration:underline;}
+    .picas-deco{position:absolute;top:-1px;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--rojo),transparent);}
+  </style>
+</head>
+<body>
+<div class="numeros-bg">4827193056741829304756182930475618293047561829304756182930475618293047561829304756</div>
+<div class="card">
+  <div class="picas-deco"></div>
+  <div class="logo">
+    <h1>🎯 PICAS &amp; FIJAS</h1>
+    <p>Adivina el número secreto</p>
+  </div>
+
+  <div class="alerta" th:if="${error}" th:text="${error}"></div>
+  <div class="exito" th:if="${exito}" th:text="${exito}"></div>
+
+  <form th:action="@{/login}" method="post">
+    <div class="campo">
+      <label>Usuario</label>
+      <input type="text" name="username" placeholder="Tu nombre de usuario" required autocomplete="username"/>
+    </div>
+    <div class="campo">
+      <label>Contraseña</label>
+      <input type="password" name="contrasena" placeholder="••••••••" required autocomplete="current-password"/>
+    </div>
+    <button type="submit" class="btn">Entrar al juego</button>
+  </form>
+
+  <div class="enlace">¿No tienes cuenta? <a th:href="@{/registro}">Regístrate aquí</a></div>
+</div>
+</body>
+</html>

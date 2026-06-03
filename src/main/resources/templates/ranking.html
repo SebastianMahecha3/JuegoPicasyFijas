@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Picas y Fijas – Ranking</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--rojo:#e63946;--oscuro:#0a0a0f;--panel:#12121a;--borde:#2a2a3a;--texto:#e8e8f0;--acento:#f4d03f;--verde:#2dc653;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--oscuro);color:var(--texto);font-family:'Space Mono',monospace;min-height:100vh;}
+    body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 30% at 50% 0%,rgba(244,208,63,.1) 0%,transparent 60%);pointer-events:none;}
+    nav{display:flex;align-items:center;justify-content:space-between;padding:.9rem 2rem;border-bottom:1px solid var(--borde);background:rgba(10,10,15,.8);backdrop-filter:blur(10px);}
+    .nav-brand{font-family:'Orbitron',monospace;font-size:1rem;font-weight:900;color:var(--rojo);letter-spacing:.1em;}
+    .nav-links a{font-size:.65rem;letter-spacing:.15em;color:#888;text-decoration:none;text-transform:uppercase;padding:.4rem .8rem;border:1px solid var(--borde);border-radius:2px;transition:all .2s;}
+    .nav-links a:hover{color:var(--texto);}
+    main{max-width:800px;margin:2rem auto;padding:0 1.5rem;}
+    .titulo-ranking{font-family:'Orbitron',monospace;font-size:1.5rem;font-weight:900;color:var(--acento);text-align:center;margin-bottom:.4rem;text-shadow:0 0 30px rgba(244,208,63,.3);}
+    .subtitulo{text-align:center;color:#666;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:2rem;}
+    .tabla-wrapper{background:var(--panel);border:1px solid var(--borde);border-radius:4px;overflow:hidden;}
+    table{width:100%;border-collapse:collapse;}
+    thead tr{background:rgba(244,208,63,.08);border-bottom:1px solid var(--borde);}
+    thead th{padding:.9rem 1rem;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:#888;text-align:left;font-weight:400;}
+    thead th:nth-child(1){text-align:center;width:60px;}
+    tbody tr{border-bottom:1px solid rgba(255,255,255,.03);transition:background .15s;}
+    tbody tr:hover{background:rgba(255,255,255,.03);}
+    tbody tr:last-child{border-bottom:none;}
+    tbody td{padding:.85rem 1rem;font-size:.8rem;}
+    tbody td:nth-child(1){text-align:center;}
+    .pos-medalla{font-size:1.2rem;}
+    .pos-num{font-family:'Orbitron',monospace;color:#555;font-size:.75rem;}
+    .usuario-cell{display:flex;align-items:center;gap:.7rem;}
+    .av-emoji{font-size:1.3rem;}
+    .usu-nombre{color:var(--texto);}
+    .intentos-cell{font-family:'Orbitron',monospace;color:var(--verde);font-size:.9rem;}
+    .tiempo-cell{color:#aaa;}
+    .fecha-cell{color:#555;font-size:.7rem;}
+    .vacio{text-align:center;padding:3rem;color:#444;font-size:.8rem;}
+    .volver{display:inline-block;margin-top:1.5rem;padding:.7rem 1.5rem;background:transparent;border:1px solid var(--borde);border-radius:2px;color:#888;font-family:'Space Mono',monospace;font-size:.75rem;text-decoration:none;transition:all .2s;}
+    .volver:hover{border-color:var(--rojo);color:var(--texto);}
+    .center{text-align:center;}
+  </style>
+</head>
+<body>
+<nav>
+  <span class="nav-brand">🎯 PICAS &amp; FIJAS</span>
+  <div class="nav-links">
+    <a th:href="@{/juego}">◀ Volver al juego</a>
+    <a th:href="@{/logout}" style="color:var(--rojo);border-color:var(--rojo);">Salir</a>
+  </div>
+</nav>
+
+<main>
+  <h1 class="titulo-ranking">🏆 RANKING GLOBAL</h1>
+  <p class="subtitulo">Las mejores partidas — menos intentos, menor tiempo</p>
+
+  <div class="tabla-wrapper">
+    <table th:if="${not #lists.isEmpty(ranking)}">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Jugador</th>
+          <th>Intentos</th>
+          <th>Tiempo</th>
+          <th>Fecha</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="juego,stat : ${ranking}">
+          <td>
+            <span class="pos-medalla" th:if="${stat.index == 0}">🥇</span>
+            <span class="pos-medalla" th:if="${stat.index == 1}">🥈</span>
+            <span class="pos-medalla" th:if="${stat.index == 2}">🥉</span>
+            <span class="pos-num" th:if="${stat.index > 2}" th:text="${stat.count}"></span>
+          </td>
+          <td>
+            <div class="usuario-cell">
+              <span class="av-emoji" th:text="${
+                juego.usuario.avatar == 'avatar1.png' ? '🦊' :
+                juego.usuario.avatar == 'avatar2.png' ? '🐺' :
+                juego.usuario.avatar == 'avatar3.png' ? '🦁' :
+                juego.usuario.avatar == 'avatar4.png' ? '🐉' :
+                juego.usuario.avatar == 'avatar5.png' ? '🦅' : '🐼'}">🐼</span>
+              <span class="usu-nombre" th:text="${juego.usuario.username}">jugador</span>
+            </div>
+          </td>
+          <td class="intentos-cell" th:text="${juego.intentos}"></td>
+          <td class="tiempo-cell" th:text="${juego.tiempo + 's'}"></td>
+          <td class="fecha-cell" th:text="${#temporals.format(juego.playedAt,'dd/MM/yyyy HH:mm')}"></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="vacio" th:if="${#lists.isEmpty(ranking)}">
+      Aún no hay partidas ganadas. ¡Sé el primero en el ranking!
+    </div>
+  </div>
+
+  <div class="center">
+    <a th:href="@{/juego}" class="volver">◀ Volver a jugar</a>
+  </div>
+</main>
+</body>
+</html>
